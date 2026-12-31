@@ -1,0 +1,96 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the survey sheets that DCA_LL.sas imports from Excel:
+4             a few inline rows with the same columns as LL_res (Age, Gender, Residence, Ethnicity, WHPW, q1-q9) */
+5          data LL_res;
+6          	length Gender $6 Residence $30 Ethnicity $12;
+7          	input Subj Age Gender $ Residence & $30. Ethnicity $ WHPW q1-q9;
+8          	datalines;
+17         ;
+18         run;
+
+NOTE: The data set WORK.LL_RES has 8 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         /* ---- from DCA_LL.sas, lines 71-74 ---- */
+21         title "Frequency table of Demographics";
+22         proc freq data = LL_res;
+23         	tables Age Gender Residence Ethnicity WHPW;
+24         run;
+NOTE: There were 8 observations read from the data set WORK.LL_RES.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         /* ---- from DCA_LL.sas: the per-group subsets (lines 141-146, 172-177, 203-208, 234-239, 265-270) ---- */
+27         proc sql;
+28         	create table LL_female as
+29         	select *
+30         	from LL_res
+31         	where Gender='Female';
+NOTE: Table WORK.LL_FEMALE created, with 4 rows and 15 columns.
+32         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+33
+34         proc sql;
+35         	create table LL_male as
+36         	select *
+37         	from LL_res
+38         	where Gender='Male';
+NOTE: Table WORK.LL_MALE created, with 4 rows and 15 columns.
+39         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+40
+41         proc sql;
+42         	create table LL_onC as
+43         	select *
+44         	from LL_res
+45         	where Residence='On-Campus';
+NOTE: Table WORK.LL_ONC created, with 3 rows and 15 columns.
+46         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         proc sql;
+49         	create table LL_offF as
+50         	select *
+51         	from LL_res
+52         	where Residence='Off-Campus, With Family';
+NOTE: Table WORK.LL_OFFF created, with 3 rows and 15 columns.
+53         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54
+55         proc sql;
+56         	create table LL_offI as
+57         	select *
+58         	from LL_res
+59         	where Residence='Off-Campus, Independently';
+NOTE: Table WORK.LL_OFFI created, with 2 rows and 15 columns.
+60         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_demographics_freq",
+  "source_file": "DCA_LL.sas",
+  "source_blob_sha": "1ea0bd2e9f14795538bb86ea761534d396dc67a4",
+  "source_commit": "8fac33f2ac993e3c0c4d9f25f6366575a5ad7d79",
+  "notes": "PROC FREQ demographics table and the five PROC SQL subsets, run on 8 inline stand-in survey rows replacing the Excel import"
+}

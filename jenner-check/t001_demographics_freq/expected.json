@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T08:00:00Z",
+  "_captured_run_id": "r_a877e2643dc74bf6b3cd695a526386b4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "There were 8 observations read from the data set WORK.LL_RES.",
+    "Table WORK.LL_FEMALE created, with 4 rows and 15 columns.",
+    "Table WORK.LL_OFFI created, with 2 rows and 15 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

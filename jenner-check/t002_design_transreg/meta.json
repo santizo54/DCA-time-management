@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_design_transreg",
+  "source_file": "DCA_LL.sas",
+  "source_blob_sha": "1ea0bd2e9f14795538bb86ea761534d396dc67a4",
+  "source_commit": "8fac33f2ac993e3c0c4d9f25f6366575a5ad7d79",
+  "notes": "LL_des design data, PROC FORMAT labels and PROC TRANSREG design coding, run on a generated stand-in for the %mktmerge output (4 respondents x 9 sets x 2 alternatives)"
+}

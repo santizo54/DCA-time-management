@@ -1,0 +1,76 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* ---- from DCA_LL.sas, lines 76-98: the choice design ---- */
+4          data LL_des;
+5          input Set Ratio Leisure Labor;
+6          cards;
+25         ;
+26         run;
+
+NOTE: The data set WORK.LL_DES has 18 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         /* ---- from DCA_LL.sas, lines 101-113: labels for the design levels ---- */
+29         proc format;
+30         	value Ratio	1 = '75% / 25%'
+31         				2 = '50% / 50%'
+32         				3 = '25% / 75%';
+33         	value Leisure	1 = 'Social Media and TV'
+34         					2 = 'Gaming'
+35         					3 = 'Art'
+36         					4 = 'Outdoor Activities';
+37         	value Labor	1 = 'School'
+38         				2 = 'School AND work'
+39         				3 = 'Work';
+40         run;
+NOTE: Format RATIO has been output.
+NOTE: Format LEISURE has been output.
+NOTE: Format LABOR has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         /* Stand-in for the dataset that %mktmerge builds in DCA_LL.sas (design rows merged with each
+43            respondent's answers): 4 respondents x 9 choice sets x 2 alternatives, c=1 on the chosen row */
+44         data LL_res2;
+45         	length Gender $6;
+46         	set LL_des;
+47         	by Set notsorted;
+48         	retain Alt 0;
+49         	if first.Set then Alt = 0;
+50         	Alt + 1;
+51         	do Subj = 1 to 4;
+52         		if mod(Subj, 2) = 1 then Gender = 'Female'; else Gender = 'Male';
+53         		if Alt = 1 + mod(Subj + Set, 2) then c = 1; else c = 2;
+54         		output;
+55         	end;
+56         	drop Alt;
+57         run;
+
+NOTE: There were 18 observations read from the data set WORK.LL_DES.
+NOTE: The data set WORK.LL_RES2 has 72 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         /* ---- from DCA_LL.sas, lines 120-124 ---- */
+60         proc transreg design=5000 data=LL_res2 nozeroconstant norestoremissing;
+61         	model class(Ratio Leisure Labor/ zero=none order=formatted) /lprefix=0;output
+62         	out=LL_coded(drop=_type_ _name_ intercept);
+63         	id subj gender set c;
+64         run;
+NOTE: DATA WORK.LL_CODED (72 rows, 17 columns).
+NOTE: PROCEDURE TRANSREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

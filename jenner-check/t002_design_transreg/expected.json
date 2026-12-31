@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T08:00:00Z",
+  "_captured_run_id": "r_6005deec53a746f5a5a9ee42669cd97f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.LL_DES has 18 observations and 4 variables.",
+    "Format RATIO has been output.",
+    "DATA WORK.LL_CODED (72 rows, 17 columns)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
